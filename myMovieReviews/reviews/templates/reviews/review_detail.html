@@ -1,0 +1,59 @@
+
+{% extends 'reviews/base.html' %}
+
+{% block title %}{{ review.title }} | my Movie reviews{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'reviews:review_list' %}" class="info">
+    ← Back to Movie Reviews
+</a>
+
+<div class="movie-card" style="margin-top: 25px; padding: 35px;">
+
+    <h1 style="font-size: 36px; margin-top: 0;">
+        {{ review.title }}
+    </h1>
+
+    <p class="info">
+        {{ review.release_year }} ·
+        {{ review.get_genre_display }} ·
+        ⭐ {{ review.rating }} / 5
+    </p>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 25px 0;">
+
+    <h3>Movie Information</h3>
+
+    <p class="info">
+        Release Year :
+        {{ review.release_year }}<br>
+
+        Director :
+        <a href="{% url 'reviews:director_detail' review.director.pk %}"
+           style="color: #222; font-weight: bold;">
+            {{ review.director.name }}
+        </a><br>
+
+        Main Cast :
+        {{ review.actors }}<br>
+
+        Genre :
+        {{ review.get_genre_display }}<br>
+
+        Rating :
+        ⭐ {{ review.rating }} / 5<br>
+
+        Running Time :
+        {{ hours }}시간 {{ minutes }}분
+    </p>
+
+    <h3 style="margin-top: 35px;">My Review</h3>
+
+    <p class="review-text">
+        {{ review.review }}
+    </p>
+
+</div>
+
+{% endblock %}

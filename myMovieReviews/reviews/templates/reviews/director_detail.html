@@ -1,0 +1,56 @@
+
+{% extends 'reviews/base.html' %}
+
+{% block title %}{{ director.name }} | my Movie reviews{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'reviews:review_list' %}" class="info">
+    ← Back to Movie Reviews
+</a>
+
+<h1 style="font-size: 36px; margin-top: 30px;">
+    {{ director.name }}
+</h1>
+
+<p class="info">
+    Director
+</p>
+
+<h2 style="margin-top: 40px;">Movies</h2>
+
+<div class="movie-grid">
+
+    {% for movie in movies %}
+
+        <div class="movie-card">
+
+            <h2 style="margin-top: 0;">
+                <a href="{% url 'reviews:review_detail' movie.pk %}">
+                    {{ movie.title }}
+                </a>
+            </h2>
+
+            <p class="info">
+                Release Year : {{ movie.release_year }}<br>
+                Genre : {{ movie.get_genre_display }}<br>
+                Rating : ⭐ {{ movie.rating }} / 5<br>
+                Running Time : {{ movie.running_time }}분
+            </p>
+
+            <a href="{% url 'reviews:review_detail' movie.pk %}"
+               style="color: #555; font-weight: bold;">
+                View Details →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>등록된 영화가 없습니다.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

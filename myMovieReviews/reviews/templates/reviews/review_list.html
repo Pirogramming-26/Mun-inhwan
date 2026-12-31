@@ -1,0 +1,93 @@
+
+{% extends 'reviews/base.html' %}
+
+{% block title %}Movie Reviews | my Movie reviews{% endblock %}
+
+{% block content %}
+
+<h1>Movie Reviews</h1>
+<p class="info">내가 기록한 영화와 감상평을 한눈에 확인해 보세요.</p>
+
+
+<form method="get" style="margin-top: 30px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+
+    
+    <select name="sort">
+        <option value="title" {% if selected_sort == 'title' %}selected{% endif %}>
+            Title
+        </option>
+
+        <option value="rating" {% if selected_sort == 'rating' %}selected{% endif %}>
+            Rating
+        </option>
+
+        <option value="running_time" {% if selected_sort == 'running_time' %}selected{% endif %}>
+            Running Time
+        </option>
+    </select>
+
+    
+    <select name="genre">
+        <option value="">All Genres</option>
+
+        {% for value, label in genre_choices %}
+            <option value="{{ value }}"
+                {% if selected_genre == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    
+    <input
+        type="text"
+        name="search"
+        value="{{ search }}"
+        placeholder="Search movie title..."
+        style="padding: 10px 14px; border: 1px solid #ddd; border-radius: 6px; min-width: 100px;"
+    >
+
+    <button type="submit">Search</button>
+
+    <a href="{% url 'reviews:review_list' %}"
+       style="padding: 10px 14px; color: #555;">
+        Reset
+    </a>
+
+</form>
+
+
+<div class="movie-grid">
+
+    {% for movie in reviews %}
+
+        <div class="movie-card">
+
+            <h2 style="margin-top: 0;">
+                <a href="{% url 'reviews:review_detail' movie.pk %}">
+                    {{ movie.title }}
+                </a>
+            </h2>
+
+            <p class="info">
+                Release Year : {{ movie.release_year }}<br>
+                Genre : {{ movie.get_genre_display }}<br>
+                Rating : ⭐ {{ movie.rating }} / 5
+            </p>
+
+            <a href="{% url 'reviews:review_detail' movie.pk %}"
+               style="color: #555; font-weight: bold;">
+                View Details →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>검색 결과가 없습니다.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

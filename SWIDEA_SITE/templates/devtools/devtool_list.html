@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개발 도구 목록 | SWIDEA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #101b35, #263d65);
+            min-height: 100vh;
+            color: #26344d;
+        }
+
+        header {
+            min-height: 75px;
+            background: rgba(12, 23, 45, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 8%;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #7de0ae;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e0e8f5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #7de0ae;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #dce6f5;
+            font-size: 13px;
+        }
+
+        .user-area button {
+            border: none;
+            background: #314665;
+            color: white;
+            padding: 8px 13px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .user-area a {
+            color: #7de0ae;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 55px auto;
+            background: #f5f8fc;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-header h1 {
+            font-size: 29px;
+            color: #1c2d4b;
+        }
+
+        .page-header p {
+            color: #8793a5;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .register-button {
+            background: #35ae7c;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .register-button:hover {
+            background: #269568;
+            transform: translateY(-2px);
+        }
+
+        .devtool-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .devtool-card {
+            background: #eaf1fa;
+            border: 1px solid #dce6f2;
+            border-radius: 13px;
+            padding: 25px;
+            transition: 0.25s;
+        }
+
+        .devtool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(35, 61, 100, 0.12);
+            border-color: #7de0ae;
+        }
+
+        .devtool-card h3 {
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        .devtool-card h3 a {
+            color: #263d65;
+            text-decoration: none;
+        }
+
+        .devtool-card h3 a:hover {
+            color: #269568;
+        }
+
+        .kind {
+            display: inline-block;
+            background: #d5f2e4;
+            color: #25845d;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
+        .devtool-card p {
+            color: #65748b;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 65px 20px;
+            color: #8793a5;
+            background: #eaf1fa;
+            border-radius: 12px;
+        }
+
+        .empty-message p {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .container {
+                padding: 25px 18px;
+                margin: 30px auto;
+            }
+
+            .devtool-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="{% url 'idea_list' %}" class="logo">SWIDEA</a>
+
+        <nav>
+            <a href="{% url 'idea_list' %}">아이디어 관리</a>
+            <a href="{% url 'idea_create' %}">아이디어 등록</a>
+            <a href="{% url 'devtool_list' %}">개발 도구 관리</a>
+            <a href="{% url 'devtool_create' %}">개발 도구 등록</a>
+        </nav>
+
+        <div class="user-area">
+            {% if user.is_authenticated %}
+                <span>{{ user.nickname }}님</span>
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">로그아웃</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">로그인</a>
+                <a href="{% url 'signup' %}">회원가입</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-header">
+            <div>
+                <h1>개발 도구 관리</h1>
+                <p>SWIDEA에 등록된 개발 도구를 확인하고 관리해 보세요.</p>
+            </div>
+
+            <a href="{% url 'devtool_create' %}" class="register-button">
+                + 새 개발 도구 등록
+            </a>
+        </div>
+
+        {% if devtools %}
+            <div class="devtool-grid">
+                {% for devtool in devtools %}
+                    <div class="devtool-card">
+
+                        <h3>
+                            <a href="{% url 'devtool_detail' devtool.pk %}">
+                                {{ devtool.name }}
+                            </a>
+                        </h3>
+
+                        <span class="kind">{{ devtool.kind }}</span>
+
+                        <p>{{ devtool.content|truncatechars:150 }}</p>
+
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% else %}
+            <div class="empty-message">
+                <p>아직 등록된 개발 도구가 없습니다.</p>
+                <a href="{% url 'devtool_create' %}" class="register-button">
+                    첫 개발 도구 등록하기
+                </a>
+            </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | SWIDEA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #101b35, #263d65);
+            min-height: 100vh;
+            color: #26344d;
+        }
+
+        header {
+            height: 75px;
+            background: rgba(12, 23, 45, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 8%;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #7de0ae;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #e0e8f5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #7de0ae;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 65px auto;
+        }
+
+        .form-box {
+            background: #f5f8fc;
+            border-radius: 18px;
+            padding: 45px 50px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-header {
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .form-header h1 {
+            font-size: 30px;
+            color: #1c2d4b;
+            margin-bottom: 12px;
+        }
+
+        .form-header p {
+            color: #8491a5;
+            font-size: 14px;
+        }
+
+        form p {
+            margin-bottom: 25px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #34445e;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d5deea;
+            border-radius: 9px;
+            background: white;
+            font-size: 15px;
+            font-family: inherit;
+            color: #26344d;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            border-color: #43b987;
+            box-shadow: 0 0 0 3px rgba(67, 185, 135, 0.13);
+        }
+
+        .errorlist {
+            color: #e05252;
+            font-size: 13px;
+            margin-top: 7px;
+            list-style: none;
+        }
+
+        .button-area {
+            display: flex;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        button,
+        .cancel-button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        button {
+            border: none;
+            background: #35ae7c;
+            color: white;
+        }
+
+        button:hover {
+            background: #269568;
+            transform: translateY(-2px);
+        }
+
+        .cancel-button {
+            background: #e5eaf1;
+            color: #52627a;
+        }
+
+        .cancel-button:hover {
+            background: #d5dce7;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 0 5%;
+                height: auto;
+                min-height: 70px;
+                flex-wrap: wrap;
+                gap: 12px;
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+
+            nav {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .container {
+                margin: 35px auto;
+            }
+
+            .form-box {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="{% url 'idea_list' %}" class="logo">SWIDEA</a>
+
+        <nav>
+            <a href="{% url 'idea_list' %}">아이디어 관리</a>
+            <a href="{% url 'idea_create' %}">아이디어 등록</a>
+            <a href="{% url 'devtool_list' %}">개발 도구 관리</a>
+            <a href="{% url 'devtool_create' %}">개발 도구 등록</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-box">
+
+            <div class="form-header">
+                <h1>{{ title }}</h1>
+                <p>SWIDEA에 새로운 개발 도구 정보를 등록해 보세요.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                    <p>
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {{ field.errors }}
+                    </p>
+                {% endfor %}
+
+                <div class="button-area">
+                    <button type="submit">저장하기</button>
+                    <a href="{% url 'devtool_list' %}" class="cancel-button">
+                        취소
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

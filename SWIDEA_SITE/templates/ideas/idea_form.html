@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | SWIDEA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Pretendard", "Malgun Gothic", sans-serif;
+            min-height: 100vh;
+            color: #252b3b;
+            background:
+                radial-gradient(circle at 20% 30%, #26364d 0%, transparent 35%),
+                radial-gradient(circle at 80% 70%, #172b40 0%, transparent 40%),
+                linear-gradient(135deg, #080e18, #172436, #080e18);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        header {
+            height: 65px;
+            background: rgba(5, 10, 18, 0.94);
+            border-bottom: 1px solid #344052;
+            color: white;
+        }
+
+        .nav {
+            max-width: 1250px;
+            height: 100%;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 800;
+            color: #d6e7ff;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #a9d66e;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font-size: 14px;
+        }
+
+        .nav-menu a {
+            color: #e2e8f0;
+        }
+
+        .nav-menu a:hover {
+            color: #a9d66e;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .user-menu button {
+            border: 1px solid #a9d66e;
+            background: transparent;
+            color: #d7efb0;
+            padding: 7px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .user-menu button:hover {
+            background: #a9d66e;
+            color: #142019;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .form-container {
+            background: rgba(245, 247, 250, 0.96);
+            padding: 40px 50px;
+            border-radius: 8px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .form-title h1 {
+            color: #263c57;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-title p {
+            color: #788396;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #34445e;
+        }
+
+        .form-group input:not([type="checkbox"]):not([type="radio"]),
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #cbd3df;
+            border-radius: 5px;
+            background: white;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #7d9cbd;
+            box-shadow: 0 0 0 3px rgba(125, 156, 189, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .form-group small {
+            display: block;
+            color: #7b8798;
+            margin-top: 7px;
+            font-size: 12px;
+        }
+
+        .error {
+            color: #d94b4b;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .button-area {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 35px;
+        }
+
+        .save-button,
+        .cancel-button {
+            min-width: 120px;
+            padding: 13px 22px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .save-button {
+            border: none;
+            background: #a9c96d;
+            color: #1c2b17;
+        }
+
+        .save-button:hover {
+            background: #91b653;
+        }
+
+        .cancel-button {
+            border: 1px solid #bdc6d2;
+            background: white;
+            color: #526078;
+        }
+
+        .cancel-button:hover {
+            background: #e8edf3;
+        }
+
+        @media (max-width: 700px) {
+            .nav {
+                height: auto;
+                padding: 15px;
+                flex-wrap: wrap;
+            }
+
+            .nav-menu {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            main {
+                margin: 25px auto;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="nav">
+        <a href="{% url 'idea_list' %}" class="logo">
+            My <span>SW Idea</span> Manage
+        </a>
+
+        <div class="nav-menu">
+            <a href="{% url 'idea_create' %}">아이디어 등록</a>
+            <a href="{% url 'idea_list' %}">아이디어 관리</a>
+            <a href="{% url 'devtool_create' %}">개발툴 등록</a>
+            <a href="{% url 'devtool_list' %}">개발툴 관리</a>
+        </div>
+
+        <div class="user-menu">
+            <span>{{ user.nickname }}님</span>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">로그아웃</button>
+            </form>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="form-container">
+
+        <div class="form-title">
+            <h1>{{ title }}</h1>
+            <p>나만의 아이디어를 등록하고 관리해 보세요.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small>{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="button-area">
+                <button type="submit" class="save-button">
+                    저장하기
+                </button>
+
+                <a href="{% url 'idea_list' %}" class="cancel-button">
+                    취소
+                </a>
+            </div>
+        </form>
+
+    </div>
+</main>
+
+</body>
+</html>

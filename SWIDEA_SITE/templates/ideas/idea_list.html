@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWIDEA | Idea List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Pretendard", "Malgun Gothic", sans-serif;
+            min-height: 100vh;
+            color: #252b3b;
+            background:
+                radial-gradient(circle at 20% 30%, #26364d 0%, transparent 35%),
+                radial-gradient(circle at 80% 70%, #172b40 0%, transparent 40%),
+                linear-gradient(135deg, #080e18, #172436, #080e18);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 상단 네비게이션 */
+        header {
+            height: 65px;
+            background: rgba(5, 10, 18, 0.94);
+            border-bottom: 1px solid #344052;
+            color: white;
+        }
+
+        .nav {
+            max-width: 1250px;
+            height: 100%;
+            margin: auto;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 800;
+            color: #d6e7ff;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: #a9d66e;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            font-size: 14px;
+        }
+
+        .nav-menu a {
+            color: #e2e8f0;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #a9d66e;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .user-menu button,
+        .user-menu a {
+            border: 1px solid #a9d66e;
+            background: transparent;
+            color: #d7efb0;
+            padding: 7px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .user-menu button:hover,
+        .user-menu a:hover {
+            background: #a9d66e;
+            color: #142019;
+        }
+
+        /* 메인 영역 */
+        main {
+            max-width: 1180px;
+            margin: 55px auto;
+            padding: 35px 30px 45px;
+            background: rgba(235, 237, 240, 0.88);
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+            min-height: 450px;
+        }
+
+        .main-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .main-title h1 {
+            color: #a6c96a;
+            font-size: 28px;
+            margin-bottom: 9px;
+        }
+
+        .main-title p {
+            color: #596273;
+            font-size: 13px;
+        }
+
+        /* 정렬 */
+        .sort-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 22px;
+        }
+
+        .sort-area select {
+            padding: 9px 12px;
+            border: 1px solid #b9c2d0;
+            background: white;
+            border-radius: 5px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* 아이디어 카드 */
+        .idea-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .idea-card {
+            position: relative;
+            background: #c7e1ee;
+            padding: 15px;
+            min-width: 0;
+            border: 1px solid #b4d1df;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 18px rgba(0,0,0,0.17);
+        }
+
+        .idea-image-box {
+            position: relative;
+            width: 100%;
+            height: 170px;
+            background: #e8f3f7;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .idea-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .star-button {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            border: none;
+            background: transparent;
+            color: #c4c8cf;
+            font-size: 25px;
+            cursor: pointer;
+            text-shadow: 0 1px 3px #777;
+        }
+
+        .star-button.starred {
+            color: #f2c94c;
+        }
+
+        .idea-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 13px;
+            color: #30394b;
+            overflow-wrap: anywhere;
+        }
+
+        .idea-title a:hover {
+            color: #587cba;
+            text-decoration: underline;
+        }
+
+        .idea-line {
+            height: 2px;
+            background: #9cafe0;
+            margin-bottom: 12px;
+        }
+
+        .idea-info {
+            font-size: 12px;
+            line-height: 1.9;
+            color: #485469;
+        }
+
+        /* 페이지 이동 */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            margin-top: 40px;
+        }
+
+        .pagination a,
+        .pagination span {
+            padding: 9px 13px;
+            border-radius: 4px;
+            background: white;
+            color: #34445e;
+            font-size: 13px;
+            border: 1px solid #d0d7e2;
+        }
+
+        .pagination a:hover {
+            background: #a9c96d;
+            color: white;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 70px 10px;
+            color: #647084;
+        }
+
+        /* 반응형 */
+        @media (max-width: 900px) {
+            .idea-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nav-menu {
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                height: auto;
+            }
+
+            .nav {
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .nav-menu {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            main {
+                margin: 25px 12px;
+                padding: 25px 15px;
+            }
+
+            .idea-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="nav">
+
+        <a href="{% url 'idea_list' %}" class="logo">
+            My <span>SW Idea</span> Manage
+        </a>
+
+        <div class="nav-menu">
+            <a href="{% url 'idea_create' %}">아이디어 등록</a>
+            <a href="{% url 'idea_list' %}">아이디어 관리</a>
+            <a href="{% url 'devtool_create' %}">개발툴 등록</a>
+            <a href="{% url 'devtool_list' %}">개발툴 관리</a>
+        </div>
+
+        <div class="user-menu">
+            {% if user.is_authenticated %}
+                <span>{{ user.nickname }}님</span>
+
+                <form method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">로그아웃</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">로그인</a>
+                <a href="{% url 'signup' %}">회원가입</a>
+            {% endif %}
+        </div>
+
+    </nav>
+</header>
+
+
+<main>
+
+    <div class="main-title">
+        <h1>Idea List</h1>
+        <p>나의 아이디어를 확인하고 관리해보세요</p>
+    </div>
+
+    <div class="sort-area">
+        <select onchange="location.href='?sort=' + this.value">
+            <option value="latest" {% if sort == 'latest' %}selected{% endif %}>
+                최신순
+            </option>
+            <option value="interest" {% if sort == 'interest' %}selected{% endif %}>
+                관심도순
+            </option>
+            <option value="star" {% if sort == 'star' %}selected{% endif %}>
+                찜순
+            </option>
+            <option value="name" {% if sort == 'name' %}selected{% endif %}>
+                이름순
+            </option>
+        </select>
+    </div>
+
+    <div class="idea-grid">
+
+        {% for idea in page_obj %}
+
+            <div class="idea-card">
+
+                <div class="idea-image-box">
+
+                    {% if idea.image %}
+                        <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                    {% endif %}
+
+                    {% if user.is_authenticated %}
+                        <button
+                            type="button"
+                            class="star-button {% if idea.pk in starred_ids %}starred{% endif %}"
+                            data-url="{% url 'idea_star' idea.pk %}"
+                            onclick="toggleStar(this)"
+                        >
+                            {% if idea.pk in starred_ids %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        </button>
+                    {% endif %}
+
+                </div>
+
+                <h3 class="idea-title">
+                    <a href="{% url 'idea_detail' idea.pk %}">
+                        {{ idea.title }}
+                    </a>
+                </h3>
+
+                <div class="idea-line"></div>
+
+                <div class="idea-info">
+                    <p>예상 개발 툴 : {{ idea.devtool.name }}</p>
+                    <p>아이디어 관심도 : {{ idea.interest }}</p>
+                    <p>
+                        찜 수 :
+                        <span class="star-count">{{ idea.star_count }}</span>
+                    </p>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-message">
+                등록된 아이디어가 없습니다.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?sort={{ sort }}&page=1">처음</a>
+            <a href="?sort={{ sort }}&page={{ page_obj.previous_page_number }}">
+                이전
+            </a>
+        {% endif %}
+
+        <span>
+            {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?sort={{ sort }}&page={{ page_obj.next_page_number }}">
+                다음
+            </a>
+            <a href="?sort={{ sort }}&page={{ page_obj.paginator.num_pages }}">
+                마지막
+            </a>
+        {% endif %}
+
+    </div>
+
+</main>
+
+
+<script>
+    function getCookie(name) {
+        let cookieValue = null;
+
+        if (document.cookie) {
+            const cookies = document.cookie.split(';');
+
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+
+                if (cookie.startsWith(name + '=')) {
+                    cookieValue = decodeURIComponent(
+                        cookie.substring(name.length + 1)
+                    );
+                    break;
+                }
+            }
+        }
+
+        return cookieValue;
+    }
+
+    function toggleStar(button) {
+        fetch(button.dataset.url, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('찜 요청에 실패했습니다.');
+            }
+
+            return response.json();
+        })
+        .then(data => {
+            button.textContent = data.is_starred ? '★' : '☆';
+
+            button.classList.toggle(
+                'starred',
+                data.is_starred
+            );
+
+            const ideaCard = button.closest('.idea-card');
+            const count = ideaCard.querySelector('.star-count');
+
+            if (count) {
+                count.textContent = data.star_count;
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            alert('찜 처리 중 오류가 발생했습니다.');
+        });
+    }
+</script>
+
+</body>
+</html>

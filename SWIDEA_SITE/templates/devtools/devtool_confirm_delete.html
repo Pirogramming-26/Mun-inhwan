@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>개발 도구 삭제 | SWIDEA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #101b35, #263d65);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .delete-box {
+            width: 100%;
+            max-width: 480px;
+            background: #f5f8fc;
+            padding: 45px 40px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            display: inline-block;
+            color: #35ae7c;
+            font-size: 25px;
+            font-weight: 800;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        .warning-icon {
+            width: 65px;
+            height: 65px;
+            background: #fce8e8;
+            color: #df5555;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            color: #1c2d4b;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .message {
+            color: #65748b;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            word-break: keep-all;
+        }
+
+        .item-name {
+            color: #263d65;
+            font-weight: 800;
+        }
+
+        .warning {
+            color: #d95353;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .button-area {
+            display: flex;
+            gap: 12px;
+        }
+
+        button, .cancel-button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        button {
+            background: #df5555;
+            color: white;
+        }
+
+        button:hover {
+            background: #c94141;
+        }
+
+        .cancel-button {
+            background: #e5eaf1;
+            color: #52627a;
+        }
+
+        .cancel-button:hover {
+            background: #d5dce7;
+        }
+
+        @media (max-width: 450px) {
+            .delete-box {
+                padding: 35px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="delete-box">
+
+        <a href="{% url 'idea_list' %}" class="logo">SWIDEA</a>
+
+        <div class="warning-icon">!</div>
+
+        <h1>개발 도구 삭제</h1>
+
+        <p class="message">
+            정말 <span class="item-name">{{ devtool.name }}</span>을(를)
+            삭제하시겠습니까?
+        </p>
+
+        <p class="warning">
+            삭제한 데이터는 복구할 수 없습니다.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="button-area">
+                <button type="submit">삭제하기</button>
+
+                <a href="{% url 'devtool_detail' devtool.pk %}"
+                   class="cancel-button">
+                    취소
+                </a>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+</html>

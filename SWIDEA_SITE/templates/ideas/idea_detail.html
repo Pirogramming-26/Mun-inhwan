@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ idea.title }} | SWIDEA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #101b35, #172b50);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #0c162b;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            color: #16a36a;
+            font-size: 25px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .header-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 20px;
+        }
+
+        .header-link:hover {
+            color: #16a36a;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .detail-card {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .idea-title {
+            font-size: 30px;
+            color: #172b50;
+            margin: 0 0 25px;
+            word-break: break-word;
+        }
+
+        .idea-image {
+            display: block;
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            background: #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            color: #172b50;
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .info-box {
+            background: #eaf2ff;
+            padding: 20px;
+            border-radius: 12px;
+            line-height: 1.9;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #475569;
+        }
+
+        .devtool-link {
+            color: #128454;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .devtool-link:hover {
+            text-decoration: underline;
+        }
+
+        .description {
+            line-height: 1.8;
+            color: #334155;
+            word-break: break-word;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 180px;
+            background: #eaf2ff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            color: #172b50;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .action-area {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .interest-button {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .star-button {
+            background: #fff7d6;
+            color: #d69e00;
+            font-size: 22px;
+            min-width: 50px;
+        }
+
+        .login-notice {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eaf2ff;
+            border-radius: 10px;
+            color: #475569;
+        }
+
+        .login-notice a {
+            color: #128454;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .management {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        .management h3 {
+            color: #172b50;
+            margin-top: 0;
+        }
+
+        .management-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .edit-button {
+            display: inline-block;
+            background: #16a36a;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .edit-button:hover {
+            background: #128454;
+        }
+
+        .delete-button {
+            display: inline-block;
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .delete-button:hover {
+            background: #fecaca;
+        }
+
+        .list-button {
+            display: inline-block;
+            background: #e2e8f0;
+            color: #334155;
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .list-button:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .detail-card {
+                padding: 25px 20px;
+            }
+
+            .idea-title {
+                font-size: 24px;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="{% url 'idea_list' %}" class="logo">SWIDEA</a>
+
+        <nav>
+            <a href="{% url 'idea_list' %}" class="header-link">
+                아이디어 목록
+            </a>
+
+            <a href="{% url 'devtool_list' %}" class="header-link">
+                개발 도구
+            </a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="header-link">
+                    로그아웃
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="header-link">
+                    로그인
+                </a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="detail-card">
+
+            <h1 class="idea-title">{{ idea.title }}</h1>
+
+            {% if idea.image %}
+                <img
+                    src="{{ idea.image.url }}"
+                    alt="{{ idea.title }}"
+                    class="idea-image"
+                >
+            {% endif %}
+
+            <h3 class="section-title">아이디어 정보</h3>
+
+            <div class="info-box">
+                <p>
+                    <span class="info-label">제목:</span>
+                    {{ idea.title }}
+                </p>
+
+                <p>
+                    <span class="info-label">활용 개발 도구:</span>
+                    <a
+                        href="{% url 'devtool_detail' idea.devtool.pk %}"
+                        class="devtool-link"
+                    >
+                        {{ idea.devtool.name }}
+                    </a>
+                </p>
+            </div>
+
+            <h3 class="section-title">아이디어 설명</h3>
+
+            <div class="description">
+                {{ idea.content|linebreaks }}
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-label">관심도</div>
+                    <div class="stat-number" id="interest-count">
+                        {{ idea.interest }}
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">찜 수</div>
+                    <div class="stat-number" id="star-count">
+                        {{ idea.stars.count }}
+                    </div>
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+
+                <div class="action-area">
+
+                    <button
+                        type="button"
+                        class="interest-button"
+                        id="interest-up"
+                    >
+                        관심도 +1
+                    </button>
+
+                    <button
+                        type="button"
+                        class="interest-button"
+                        id="interest-down"
+                    >
+                        관심도 -1
+                    </button>
+
+                    <button
+                        type="button"
+                        class="star-button"
+                        id="star-button"
+                        style="color: {% if is_starred %}#d69e00{% else %}#64748b{% endif %};"
+                    >
+                        {% if is_starred %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    </button>
+
+                </div>
+
+            {% else %}
+
+                <div class="login-notice">
+                    찜하기와 관심도 기능은 로그인 후 이용할 수 있습니다.
+                    <a href="{% url 'login' %}">로그인하기</a>
+                </div>
+
+            {% endif %}
+
+            <div class="management">
+                <h3>아이디어 관리</h3>
+
+                <div class="management-buttons">
+
+                    {% if user.is_authenticated %}
+                        <a
+                            href="{% url 'idea_update' idea.pk %}"
+                            class="edit-button"
+                        >
+                            수정하기
+                        </a>
+
+                        <a
+                            href="{% url 'idea_delete' idea.pk %}"
+                            class="delete-button"
+                        >
+                            삭제하기
+                        </a>
+                    {% endif %}
+
+                </div>
+
+                <a
+                    href="{% url 'idea_list' %}"
+                    class="list-button"
+                >
+                    목록으로 돌아가기
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const csrfToken = '{{ csrf_token }}';
+
+        async function sendRequest(url, data = {}) {
+            const formData = new FormData();
+
+            for (const key in data) {
+                formData.append(key, data[key]);
+            }
+
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': csrfToken
+                },
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error('요청에 실패했습니다.');
+            }
+
+            return await response.json();
+        }
+
+        {% if user.is_authenticated %}
+
+        // 관심도 증가
+        document.getElementById('interest-up').addEventListener(
+            'click',
+            async function () {
+                try {
+                    const result = await sendRequest(
+                        "{% url 'idea_interest' idea.pk %}",
+                        { action: 'increase' }
+                    );
+
+                    document.getElementById('interest-count').textContent =
+                        result.interest;
+
+                } catch (error) {
+                    alert('관심도 변경에 실패했습니다.');
+                }
+            }
+        );
+
+        // 관심도 감소
+        document.getElementById('interest-down').addEventListener(
+            'click',
+            async function () {
+                try {
+                    const result = await sendRequest(
+                        "{% url 'idea_interest' idea.pk %}",
+                        { action: 'decrease' }
+                    );
+
+                    document.getElementById('interest-count').textContent =
+                        result.interest;
+
+                } catch (error) {
+                    alert('관심도 변경에 실패했습니다.');
+                }
+            }
+        );
+
+        // 찜하기 / 찜 취소
+        document.getElementById('star-button').addEventListener(
+            'click',
+            async function () {
+                try {
+                    const result = await sendRequest(
+                        "{% url 'idea_star' idea.pk %}"
+                    );
+
+                    document.getElementById('star-count').textContent =
+                        result.star_count;
+
+                    this.textContent = result.is_starred ? '★' : '☆';
+
+                    this.style.color = result.is_starred
+                        ? '#d69e00'
+                        : '#64748b';
+
+                } catch (error) {
+                    alert('찜 처리에 실패했습니다.');
+                }
+            }
+        );
+
+        {% endif %}
+    </script>
+
+</body>
+</html>

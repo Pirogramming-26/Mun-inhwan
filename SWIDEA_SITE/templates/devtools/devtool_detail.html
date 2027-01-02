@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ devtool.name }} | SWIDEA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Pretendard', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #101b35, #263d65);
+            min-height: 100vh;
+            color: #26344d;
+        }
+
+        header {
+            min-height: 75px;
+            background: rgba(12, 23, 45, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 8%;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #7de0ae;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e0e8f5;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #7de0ae;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+            margin: 55px auto;
+        }
+
+        .detail-box {
+            background: #f5f8fc;
+            border-radius: 18px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #d5f2e4;
+            color: #25845d;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            color: #1c2d4b;
+            font-size: 32px;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #263d65;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            background: #eaf1fa;
+            border-radius: 12px;
+            padding: 22px;
+            color: #53647e;
+            line-height: 1.8;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .idea-section {
+            background: #f5f8fc;
+            border-radius: 18px;
+            padding: 35px 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .idea-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .idea-card {
+            background: #eaf1fa;
+            border: 1px solid #dce6f2;
+            border-radius: 13px;
+            padding: 20px;
+            transition: 0.25s;
+        }
+
+        .idea-card:hover {
+            transform: translateY(-4px);
+            border-color: #7de0ae;
+            box-shadow: 0 8px 20px rgba(35, 61, 100, 0.12);
+        }
+
+        .idea-card h3 {
+            margin-bottom: 13px;
+            font-size: 18px;
+        }
+
+        .idea-card h3 a {
+            color: #263d65;
+            text-decoration: none;
+        }
+
+        .idea-card h3 a:hover {
+            color: #269568;
+        }
+
+        .idea-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 9px;
+            margin-bottom: 13px;
+        }
+
+        .interest {
+            color: #65748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .empty-message {
+            background: #eaf1fa;
+            border-radius: 12px;
+            padding: 35px;
+            text-align: center;
+            color: #8793a5;
+        }
+
+        .management {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .management a {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .edit-button {
+            background: #35ae7c;
+            color: white;
+        }
+
+        .edit-button:hover {
+            background: #269568;
+        }
+
+        .delete-button {
+            background: #fce8e8;
+            color: #d95353;
+        }
+
+        .delete-button:hover {
+            background: #f7d5d5;
+        }
+
+        .list-button {
+            background: #e5eaf1;
+            color: #52627a;
+        }
+
+        .list-button:hover {
+            background: #d5dce7;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .detail-box,
+            .idea-section {
+                padding: 25px 20px;
+            }
+
+            .idea-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="{% url 'idea_list' %}" class="logo">SWIDEA</a>
+
+        <nav>
+            <a href="{% url 'idea_list' %}">아이디어 관리</a>
+            <a href="{% url 'idea_create' %}">아이디어 등록</a>
+            <a href="{% url 'devtool_list' %}">개발 도구 관리</a>
+            <a href="{% url 'devtool_create' %}">개발 도구 등록</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="detail-box">
+
+            <span class="category">{{ devtool.kind }}</span>
+
+            <h1>{{ devtool.name }}</h1>
+
+            <h2 class="section-title">개발 도구 설명</h2>
+
+            <div class="description">
+                {{ devtool.content|linebreaks }}
+            </div>
+
+            <div class="management">
+                <a href="{% url 'devtool_update' devtool.pk %}" class="edit-button">
+                    수정하기
+                </a>
+
+                <a href="{% url 'devtool_delete' devtool.pk %}" class="delete-button">
+                    삭제하기
+                </a>
+
+                <a href="{% url 'devtool_list' %}" class="list-button">
+                    목록으로
+                </a>
+            </div>
+
+        </section>
+
+        <section class="idea-section">
+
+            <h2 class="section-title">
+                이 개발 도구를 사용하는 아이디어
+            </h2>
+
+            {% for idea in devtool.ideas.all %}
+
+                {% if forloop.first %}
+                    <div class="idea-grid">
+                {% endif %}
+
+                <div class="idea-card">
+
+                    <h3>
+                        <a href="{% url 'idea_detail' idea.pk %}">
+                            {{ idea.title }}
+                        </a>
+                    </h3>
+
+                    {% if idea.image %}
+                        <a href="{% url 'idea_detail' idea.pk %}">
+                            <img src="{{ idea.image.url }}" alt="{{ idea.title }}">
+                        </a>
+                    {% endif %}
+
+                    <p class="interest">
+                        관심도: {{ idea.interest }}
+                    </p>
+
+                </div>
+
+                {% if forloop.last %}
+                    </div>
+                {% endif %}
+
+            {% empty %}
+
+                <div class="empty-message">
+                    이 개발 도구를 사용하는 아이디어가 아직 없습니다.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
